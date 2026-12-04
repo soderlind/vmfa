@@ -97,7 +97,8 @@ it( 'adds submenu page under upload.php', function () {
 			\Mockery::type( 'string' ),
 			'manage_options',
 			'vmfa-addons',
-			\Mockery::type( 'array' )
+			\Mockery::type( 'array' ),
+			901
 		);
 
 	AddonManager::add_menu_page();
