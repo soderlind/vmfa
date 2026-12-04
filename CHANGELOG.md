@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.6.1] - 2026-12-04
+
+### Changed
+
+- Tested up to WordPress 7.2.
+
 ## [1.6.0] - 2026-10-26
 
 ### Changed
