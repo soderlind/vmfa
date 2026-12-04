@@ -44,7 +44,7 @@
 	</rule>
 
 	<config name="minimum_php_version" value="8.3"/>
-	<config name="minimum_wp_version" value="6.8"/>
+	<config name="minimum_wp_version" value="7.0"/>
 
 	<rule ref="WordPress.DB.DirectDatabaseQuery">
 		<severity>5</severity>

@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Minimum WordPress version is now 7.0.
 - Updated dependencies, including Plugin Update Checker 5.7 and development tooling (WPCS 3.4.1, PHP_CodeSniffer 3.13.6, PHPCSUtils 1.2.3, Pest 4.7).
 
 ## [1.6.1] - 2026-12-04

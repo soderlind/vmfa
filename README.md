@@ -22,7 +22,7 @@ Each add-on card includes direct links to **report a bug** or **request a featur
 
 ## Requirements
 
-- WordPress 6.8+
+- WordPress 7.0+
 - PHP 8.3+
 - [Virtual Media Folders](https://wordpress.org/plugins/virtual-media-folders/) (core plugin)
 
