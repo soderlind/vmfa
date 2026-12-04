@@ -10,6 +10,8 @@
  * License: GPL-2.0-or-later
  * Text Domain: vmfa
  * Domain Path: /languages
+ *
+ * @package VMFA
  */
 
 declare(strict_types=1);
@@ -27,7 +29,7 @@ require_once VMFA_PATH . 'vendor/autoload.php';
 require_once VMFA_PATH . 'src/AddonCatalog.php';
 require_once VMFA_PATH . 'src/AddonManager.php';
 
-if ( ! class_exists( \Soderlind\WordPress\GitHubUpdater::class) ) {
+if ( ! class_exists( \Soderlind\WordPress\GitHubUpdater::class ) ) {
 	require_once __DIR__ . '/class-github-updater.php';
 }
 \Soderlind\WordPress\GitHubUpdater::init(
@@ -38,12 +40,18 @@ if ( ! class_exists( \Soderlind\WordPress\GitHubUpdater::class) ) {
 	branch: 'main',
 );
 
-add_action( 'init', static function (): void {
-	load_plugin_textdomain( 'vmfa', false, dirname( plugin_basename( VMFA_FILE ) ) . '/languages' );
-} );
-
-add_action( 'plugins_loaded', static function (): void {
-	if ( is_admin() ) {
-		\VMFA\AddonManager::init();
+add_action(
+	'init',
+	static function (): void {
+		load_plugin_textdomain( 'vmfa', false, dirname( plugin_basename( VMFA_FILE ) ) . '/languages' );
 	}
-} );
+);
+
+add_action(
+	'plugins_loaded',
+	static function (): void {
+		if ( is_admin() ) {
+			\VMFA\AddonManager::init();
+		}
+	}
+);
