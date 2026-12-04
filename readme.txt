@@ -1,7 +1,7 @@
 === Virtual Media Folders - Add-On Manager ===
 Contributors: soderlind
 Tags: media, folders, addons, manager
-Requires at least: 6.8
+Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
 Stable tag: 1.6.2
@@ -33,6 +33,7 @@ Update checks use the latest GitHub releases for each supported add-on.
 == Changelog ==
 
 = 1.6.2 =
+* Changed: Minimum WordPress version is now 7.0.
 * Changed: Updated dependencies, including Plugin Update Checker 5.7.
 
 = 1.6.1 =

@@ -3,7 +3,7 @@
  * Plugin Name: Virtual Media Folders - Add-On Manager
  * Description: Install and manage add-ons that extend Virtual Media Folders.
  * Version: 1.6.2
- * Requires at least: 6.8
+ * Requires at least: 7.0
  * Requires PHP: 8.3
  * Author: Per Soderlind
  * Author URI: https://soderlind.no/
