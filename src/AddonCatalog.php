@@ -96,7 +96,7 @@ final class AddonCatalog {
 	/**
 	 * Build a catalog entry from a slug and item definition.
 	 *
-	 * @param string                          $slug Add-on slug.
+	 * @param string                                    $slug Add-on slug.
 	 * @param array{title: string, description: string} $item Item definition.
 	 * @return array{slug: string, title: string, description: string, repo_url: string, zip_url: string, readme_url: string, plugin_file: string}
 	 */
@@ -104,9 +104,9 @@ final class AddonCatalog {
 		return [
 			'slug'        => $slug,
 			// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
-			'title'       => __( $item[ 'title' ], 'vmfa' ),
+			'title'       => __( $item['title'], 'vmfa' ),
 			// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
-			'description' => __( $item[ 'description' ], 'vmfa' ),
+			'description' => __( $item['description'], 'vmfa' ),
 			'repo_url'    => self::GITHUB_BASE . '/' . $slug,
 			'zip_url'     => self::GITHUB_BASE . '/' . $slug . '/releases/latest/download/' . $slug . '.zip',
 			'readme_url'  => 'https://raw.githubusercontent.com/soderlind/' . $slug . '/main/readme.txt',

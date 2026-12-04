@@ -124,23 +124,23 @@ final class AddonManager {
 		switch ( $action ) {
 			case 'install':
 				$result = self::install_addon( $addon );
-				$label = __( 'installed', 'vmfa' );
+				$label  = __( 'installed', 'vmfa' );
 				break;
 			case 'activate':
 				$result = self::activate_addon( $addon );
-				$label = __( 'activated', 'vmfa' );
+				$label  = __( 'activated', 'vmfa' );
 				break;
 			case 'update':
 				$result = self::update_addon( $addon );
-				$label = __( 'updated', 'vmfa' );
+				$label  = __( 'updated', 'vmfa' );
 				break;
 			case 'deactivate':
 				$result = self::deactivate_addon( $addon );
-				$label = __( 'deactivated', 'vmfa' );
+				$label  = __( 'deactivated', 'vmfa' );
 				break;
 			case 'delete':
 				$result = self::delete_addon( $addon );
-				$label = __( 'deleted', 'vmfa' );
+				$label  = __( 'deleted', 'vmfa' );
 				break;
 			default:
 				self::redirect_with_notice( __( 'Unsupported action.', 'vmfa' ), 'error' );
@@ -152,7 +152,7 @@ final class AddonManager {
 		}
 
 		/* translators: 1: Add-on title, 2: Action label. */
-		self::redirect_with_notice( sprintf( __( '%1$s %2$s successfully.', 'vmfa' ), $addon[ 'title' ], $label ), 'success' );
+		self::redirect_with_notice( sprintf( __( '%1$s %2$s successfully.', 'vmfa' ), $addon['title'], $label ), 'success' );
 	}
 
 	/**
@@ -188,28 +188,28 @@ final class AddonManager {
 				<?php foreach ( $catalog as $addon ) : ?>
 					<?php
 					$status            = self::get_status( $addon );
-					$latest_version    = self::get_latest_release_version( $addon[ 'slug' ], $addon[ 'repo_url' ] );
+					$latest_version    = self::get_latest_release_version( $addon['slug'], $addon['repo_url'] );
 					$normalized_latest = $latest_version ? self::normalize_version( $latest_version ) : '';
-					$update_available  = $status[ 'installed' ] && $normalized_latest && $status[ 'version' ]
-						? version_compare( $status[ 'version' ], $normalized_latest, '<' )
+					$update_available  = $status['installed'] && $normalized_latest && $status['version']
+						? version_compare( $status['version'], $normalized_latest, '<' )
 						: false;
 					?>
 					<div class="vmfa-card">
 						<div class="vmfa-card-top">
 							<div class="vmfa-card-header">
-								<h3><?php echo esc_html( $addon[ 'title' ] ); ?></h3>
+								<h3><?php echo esc_html( $addon['title'] ); ?></h3>
 								<ul class="vmfa-card-actions">
 									<?php self::render_action_buttons( $addon, $status, $update_available ); ?>
 								</ul>
 							</div>
 							<div class="vmfa-card-desc">
-								<p><?php echo wp_kses_post( $addon[ 'description' ] ); ?></p>
+								<p><?php echo wp_kses_post( $addon['description'] ); ?></p>
 								<p>
 									<?php
 									printf(
 										/* translators: 1: Current status label. */
 										esc_html__( 'Status: %1$s', 'vmfa' ),
-										esc_html( $status[ 'label' ] )
+										esc_html( $status['label'] )
 									);
 									?>
 								</p>
@@ -218,8 +218,8 @@ final class AddonManager {
 									printf(
 										/* translators: 1: Installed version or dash, 2: Latest version or dash. */
 										esc_html__( 'Installed: %1$s | Latest: %2$s', 'vmfa' ),
-										esc_html( $status[ 'version' ] ?: '-' ),
-										esc_html( $normalized_latest ?: '-' )
+										esc_html( $status['version'] ? $status['version'] : '-' ),
+										esc_html( $normalized_latest ? $normalized_latest : '-' )
 									);
 									?>
 								</p>
@@ -231,7 +231,7 @@ final class AddonManager {
 								$details_url = add_query_arg(
 									[
 										'action'    => 'vmfa_addon_details',
-										'plugin'    => $addon[ 'slug' ],
+										'plugin'    => $addon['slug'],
 										'TB_iframe' => 'true',
 										'width'     => '772',
 										'height'    => '550',
@@ -256,7 +256,7 @@ final class AddonManager {
 									</span>
 								<?php endif; ?>
 							</div>
-							<a href="<?php echo esc_url( $addon[ 'repo_url' ] ); ?>" target="_blank" rel="noopener noreferrer" class="vmfa-github-link" title="<?php echo esc_attr__( 'View on GitHub', 'vmfa' ); ?>">
+							<a href="<?php echo esc_url( $addon['repo_url'] ); ?>" target="_blank" rel="noopener noreferrer" class="vmfa-github-link" title="<?php echo esc_attr__( 'View on GitHub', 'vmfa' ); ?>">
 								<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
 							</a>
 						</div>
@@ -272,16 +272,16 @@ final class AddonManager {
 	 *
 	 * @param array<string, string> $addon Add-on metadata.
 	 * @param array<string, mixed>  $status Status data.
-	 * @param bool                 $update_available Whether an update is available.
+	 * @param bool                  $update_available Whether an update is available.
 	 * @return void
 	 */
 	private static function render_action_buttons( array $addon, array $status, bool $update_available ): void {
-		if ( ! $status[ 'installed' ] ) {
+		if ( ! $status['installed'] ) {
 			self::render_action_form( $addon, 'install', __( 'Install', 'vmfa' ), 'button' );
 			return;
 		}
 
-		if ( $status[ 'active' ] ) {
+		if ( $status['active'] ) {
 			self::render_action_form( $addon, 'deactivate', __( 'Deactivate', 'vmfa' ), 'button' );
 		} else {
 			self::render_action_form( $addon, 'activate', __( 'Activate', 'vmfa' ), 'button-primary' );
@@ -300,13 +300,13 @@ final class AddonManager {
 	 * @param array<string, string> $addon Add-on metadata.
 	 * @param string                $action Action slug.
 	 * @param string                $label Button label.
-	 * @param string                $class Button class.
+	 * @param string                $css_class Button class.
 	 * @param string                $confirm_message Confirmation message.
 	 * @return void
 	 */
-	private static function render_action_form( array $addon, string $action, string $label, string $class, string $confirm_message = '' ): void {
+	private static function render_action_form( array $addon, string $action, string $label, string $css_class, string $confirm_message = '' ): void {
 		$confirm_attr = '';
-		if ( $confirm_message !== '' ) {
+		if ( '' !== $confirm_message ) {
 			$confirm_attr = ' onclick="return confirm(\'' . esc_js( $confirm_message ) . '\');"';
 		}
 
@@ -317,10 +317,12 @@ final class AddonManager {
 				<input type="hidden" name="<?php echo esc_attr( self::ACTION_FIELD ); ?>"
 					value="<?php echo esc_attr( $action ); ?>" />
 				<input type="hidden" name="<?php echo esc_attr( self::SLUG_FIELD ); ?>"
-					value="<?php echo esc_attr( $addon[ 'slug' ] ); ?>" />
-				<button type="submit" class="<?php echo esc_attr( $class ); ?>" <?php
-					 echo $confirm_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above via esc_js.
-			 		?>>
+					value="<?php echo esc_attr( $addon['slug'] ); ?>" />
+				<button type="submit" class="<?php echo esc_attr( $css_class ); ?>"
+				<?php
+					echo $confirm_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above via esc_js.
+				?>
+					>
 					<?php echo esc_html( $label ); ?>
 				</button>
 			</form>
@@ -345,7 +347,7 @@ final class AddonManager {
 		// Ensure hook_suffix is set so admin_enqueue_scripts callbacks
 		// receive a string, not null (prevents crashes in mu-plugins).
 		if ( ! isset( $GLOBALS['hook_suffix'] ) ) {
-			$GLOBALS['hook_suffix'] = '';
+			$GLOBALS['hook_suffix'] = ''; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Only set when undefined, to avoid null hook suffix.
 		}
 
 		// Set a screen object so iframe_header() can call get_current_screen().
@@ -358,8 +360,8 @@ final class AddonManager {
 		// like #plugin-information-tabs and #plugin-information-content.
 		// Without this, the IDs become #-tabs / #-content and CSS won't match.
 		global $tab, $body_id;
-		$tab     = 'plugin-information';
-		$body_id = 'plugin-information'; // iframe_header() sets <body id="$body_id">; CSS targets #plugin-information .fyi etc.
+		$tab     = 'plugin-information'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Required by install_plugin_information().
+		$body_id = 'plugin-information'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Core global read by iframe_header(). iframe_header() sets <body id="$body_id">; CSS targets #plugin-information .fyi etc.
 
 		if ( ! function_exists( 'install_plugin_information' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
@@ -443,17 +445,17 @@ final class AddonManager {
 		$readme = self::fetch_readme( $addon );
 
 		$info               = new \stdClass();
-		$info->name         = html_entity_decode( $readme[ 'name' ] ?: $addon[ 'title' ], ENT_QUOTES, 'UTF-8' );
-		$info->slug         = $addon[ 'slug' ];
-		$info->version      = $readme[ 'stable_tag' ] ?: '';
-		$info->requires     = $readme[ 'requires_at_least' ] ?: '';
-		$info->tested       = self::normalize_tested( $readme[ 'tested_up_to' ] ?: '' );
-		$info->requires_php = $readme[ 'requires_php' ] ?: '';
+		$info->name         = html_entity_decode( $readme['name'] ? $readme['name'] : $addon['title'], ENT_QUOTES, 'UTF-8' );
+		$info->slug         = $addon['slug'];
+		$info->version      = $readme['stable_tag'] ? $readme['stable_tag'] : '';
+		$info->requires     = $readme['requires_at_least'] ? $readme['requires_at_least'] : '';
+		$info->tested       = self::normalize_tested( $readme['tested_up_to'] ? $readme['tested_up_to'] : '' );
+		$info->requires_php = $readme['requires_php'] ? $readme['requires_php'] : '';
 		$info->author       = '<a href="https://soderlind.no">Per Soderlind</a>';
-		$info->homepage     = $addon[ 'repo_url' ];
+		$info->homepage     = $addon['repo_url'];
 		$info->external     = true;
 
-		$sections = array_merge( [ 'description' => '' ], $readme[ 'sections' ] ?? [] );
+		$sections = array_merge( [ 'description' => '' ], $readme['sections'] ?? [] );
 		unset( $sections['screenshots'] );
 		$info->sections = $sections;
 
@@ -467,14 +469,14 @@ final class AddonManager {
 	 * @return array<string, mixed> Parsed readme data.
 	 */
 	private static function fetch_readme( array $addon ): array {
-		$transient_key = 'vmfa_readme_' . $addon[ 'slug' ];
+		$transient_key = 'vmfa_readme_' . $addon['slug'];
 		$cached        = get_transient( $transient_key );
 		if ( is_array( $cached ) ) {
 			return $cached;
 		}
 
 		$response = wp_remote_get(
-			$addon[ 'readme_url' ],
+			$addon['readme_url'],
 			[
 				'timeout'    => 10,
 				'user-agent' => 'Virtual-Media-Folders',
@@ -576,7 +578,7 @@ final class AddonManager {
 	private static function get_status( array $addon ): array {
 		self::require_plugin_functions();
 
-		$plugin_file = $addon[ 'plugin_file' ];
+		$plugin_file = $addon['plugin_file'];
 		$plugin_path = WP_PLUGIN_DIR . '/' . $plugin_file;
 
 		$installed = file_exists( $plugin_path );
@@ -587,7 +589,7 @@ final class AddonManager {
 			$active = is_plugin_active( $plugin_file );
 
 			$plugin_data = get_plugin_data( $plugin_path, false, false );
-			$version     = $plugin_data[ 'Version' ] ?? '';
+			$version     = $plugin_data['Version'] ?? '';
 		}
 
 		$label = $installed
@@ -609,11 +611,11 @@ final class AddonManager {
 	 * @return true|\WP_Error
 	 */
 	private static function install_addon( array $addon ) {
-		if ( self::get_status( $addon )[ 'installed' ] ) {
+		if ( self::get_status( $addon )['installed'] ) {
 			return new \WP_Error( 'vmfa_addon_installed', __( 'Add-on is already installed.', 'vmfa' ) );
 		}
 
-		return self::run_zip_install( $addon[ 'zip_url' ], $addon[ 'plugin_file' ], false );
+		return self::run_zip_install( $addon['zip_url'], $addon['plugin_file'], false );
 	}
 
 	/**
@@ -623,7 +625,7 @@ final class AddonManager {
 	 * @return true|\WP_Error
 	 */
 	private static function update_addon( array $addon ) {
-		return self::run_zip_install( $addon[ 'zip_url' ], $addon[ 'plugin_file' ], true );
+		return self::run_zip_install( $addon['zip_url'], $addon['plugin_file'], true );
 	}
 
 	/**
@@ -635,7 +637,7 @@ final class AddonManager {
 	private static function activate_addon( array $addon ) {
 		self::require_plugin_functions();
 
-		$result = activate_plugin( $addon[ 'plugin_file' ] );
+		$result = activate_plugin( $addon['plugin_file'] );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
@@ -654,7 +656,7 @@ final class AddonManager {
 	private static function deactivate_addon( array $addon ) {
 		self::require_plugin_functions();
 
-		deactivate_plugins( $addon[ 'plugin_file' ], true );
+		deactivate_plugins( $addon['plugin_file'], true );
 		wp_clean_plugins_cache( true );
 
 		return true;
@@ -669,11 +671,11 @@ final class AddonManager {
 	private static function delete_addon( array $addon ) {
 		self::require_plugin_functions();
 
-		if ( is_plugin_active( $addon[ 'plugin_file' ] ) ) {
-			deactivate_plugins( $addon[ 'plugin_file' ], true );
+		if ( is_plugin_active( $addon['plugin_file'] ) ) {
+			deactivate_plugins( $addon['plugin_file'], true );
 		}
 
-		$result = delete_plugins( [ $addon[ 'plugin_file' ] ] );
+		$result = delete_plugins( [ $addon['plugin_file'] ] );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
@@ -730,12 +732,15 @@ final class AddonManager {
 		add_filter( 'upgrader_source_selection', $rename_filter, 10, 2 );
 
 		if ( $overwrite ) {
-			add_filter( 'upgrader_package_options', static function ( array $options ) use ( $plugin_file ): array {
-				$options[ 'clear_destination' ]           = true;
-				$options[ 'abort_if_destination_exists' ] = false;
+			add_filter(
+				'upgrader_package_options',
+				static function ( array $options ) use ( $plugin_file ): array {
+					$options['clear_destination']           = true;
+					$options['abort_if_destination_exists'] = false;
 
-				return $options;
-			} );
+					return $options;
+				}
+			);
 		}
 
 		$result = $upgrader->install( $zip_url );
@@ -800,12 +805,12 @@ final class AddonManager {
 		}
 
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
-		if ( ! is_array( $body ) || empty( $body[ 'tag_name' ] ) ) {
+		if ( ! is_array( $body ) || empty( $body['tag_name'] ) ) {
 			set_transient( $transient_key, '', 15 * MINUTE_IN_SECONDS );
 			return null;
 		}
 
-		$tag_name = sanitize_text_field( (string) $body[ 'tag_name' ] );
+		$tag_name = sanitize_text_field( (string) $body['tag_name'] );
 		set_transient( $transient_key, $tag_name, 6 * HOUR_IN_SECONDS );
 
 		return $tag_name;
@@ -876,14 +881,14 @@ final class AddonManager {
 	 */
 	private static function render_notice(): void {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( empty( $_GET[ 'vmfa_addon_notice' ] ) ) {
+		if ( empty( $_GET['vmfa_addon_notice'] ) ) {
 			return;
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$type = isset( $_GET[ 'vmfa_addon_notice_type' ] ) ? sanitize_key( $_GET[ 'vmfa_addon_notice_type' ] ) : 'success';
+		$type = isset( $_GET['vmfa_addon_notice_type'] ) ? sanitize_key( $_GET['vmfa_addon_notice_type'] ) : 'success';
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$message = sanitize_text_field( wp_unslash( $_GET[ 'vmfa_addon_notice' ] ) );
+		$message = sanitize_text_field( wp_unslash( $_GET['vmfa_addon_notice'] ) );
 
 		$class = 'success' === $type ? 'notice notice-success is-dismissible' : 'notice notice-error is-dismissible';
 
@@ -901,7 +906,7 @@ final class AddonManager {
 	 */
 	private static function clear_release_cache(): void {
 		foreach ( AddonCatalog::all() as $addon ) {
-			delete_transient( 'vmfa_addon_release_' . $addon[ 'slug' ] );
+			delete_transient( 'vmfa_addon_release_' . $addon['slug'] );
 		}
 	}
 
